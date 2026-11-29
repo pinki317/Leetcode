@@ -1,29 +1,39 @@
+
 class Solution:
     def decodeString(self, s: str) -> str:
-        stack=[]
+        stack = []
+
         for ch in s:
-            if ch!=']':
+            if ch != ']':
                 stack.append(ch)
+
             else:
-                string=[]
-                while stack[-1]!='[':
+                string = []
+
+                while stack[-1] != '[':
                     string.append(stack.pop())
+
+                stack.pop()  # remove '['
                 string.reverse()
-                stack.pop()
-                num=[]
+
+                num = []
+
                 while stack and stack[-1].isdigit():
                     num.append(stack.pop())
+
                 num.reverse()
-                repeat=int("".join(num))
-                repeated=[]
-                for _ in range(repeat):
-                    repeated.extend(string)
+                repeat = int("".join(num))
+
+                repeated = string * repeat
+
                 for c in repeated:
                     stack.append(c)
-        result=[]
+
+        result = []
+
         while stack:
             result.append(stack.pop())
+
         result.reverse()
 
         return "".join(result)
-        
