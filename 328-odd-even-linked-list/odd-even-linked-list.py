@@ -15,7 +15,7 @@ class Solution:
             odd=odd.next
 
             even.next=odd.next
-            even=odd.next
+            even=even.next
         odd.next=evenhead
         return head
         
