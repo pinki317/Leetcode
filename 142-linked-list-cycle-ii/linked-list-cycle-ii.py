@@ -12,13 +12,9 @@ class Solution:
             slow=slow.next
             fast=fast.next.next
             if slow==fast:
-                break
-        else:
-            return None
-        slow=head
-        
-        while slow!=fast:
-            slow=slow.next
-            fast=fast.next
-        return slow
-        
+                newNode=head
+                while newNode!=slow:
+                    newNode=newNode.next
+                    slow=slow.next
+                return newNode
+        return None
