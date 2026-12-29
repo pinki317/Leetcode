@@ -5,23 +5,23 @@
 #         self.next = next
 class Solution:
     def reverseBetween(self, head: ListNode | None, left: int, right: int) -> ListNode | None:
-        list=[]
-        curr=head
-        while curr:
-            list.append(curr.val)
-            curr=curr.next
-        i=left-1
-        j=right-1
-        while i<j:
-            temp=list[i]
-            list[i],list[j]=list[j],list[i]
-            i+=1
-            j-=1
-        curr=head
-        index=0
-        while curr:
-            curr.val=list[index]
-            index+=1
-            curr=curr.next
-        return head
-        
+        if left==right:
+            return head
+        dummy=ListNode(0)
+        dummy.next=head
+        prevleft=dummy
+
+        for _ in range(1,left):
+            prevleft=prevleft.next
+        curr=prevleft.next
+        prev=None
+
+        for _ in range(right-left+1):
+            nxt=curr.next
+            curr.next=prev
+            prev=curr
+            curr=nxt
+        leftNode=prevleft.next
+        prevleft.next=prev
+        leftNode.next=curr
+        return dummy.next
