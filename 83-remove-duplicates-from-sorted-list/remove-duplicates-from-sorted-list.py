@@ -5,19 +5,10 @@
 #         self.next = next
 class Solution:
     def deleteDuplicates(self, head: ListNode | None) -> ListNode | None:
-        if not head:
-            return None
-        arr=[]
         curr=head
-        while curr:
-            if  not arr or arr[-1]!=curr.val:
-                arr.append(curr.val)
-            curr=curr.next
-        curr=head
-        for i in range(0,len(arr)):
-            curr.val=arr[i]
-            if i==len(arr)-1:
-                curr.next=None
+        while curr and curr.next:
+            if curr.val==curr.next.val:
+                curr.next=curr.next.next
             else:
                 curr=curr.next
         return head
