@@ -5,19 +5,32 @@
 #         self.next = next
 class Solution:
     def sortList(self, head: ListNode | None) -> ListNode | None:
-        if not head:
-            return None
-        arr=[]
-        curr=head
-        while curr:
-            arr.append(curr.val)
+        if not head or not head.next:
+            return head
+        slow=head
+        fast=head.next
+        while fast and fast.next:
+            slow=slow.next
+            fast=fast.next.next
+        second=slow.next
+        slow.next=None
+        left=self.sortList(head)
+        right=self.sortList(second)
+        return self.mergesort(left,right)
+    def mergesort(self,list1,list2):
+        dummy=ListNode(0)
+        curr=dummy
+        while list1 and list2:
+            if list1.val <= list2.val:
+                curr.next=list1
+                list1=list1.next
+            else:
+                curr.next=list2
+                list2=list2.next
             curr=curr.next
-        arr.sort()
-        curr=head
-        index=0
-        while curr:
-            curr.val=arr[index]
-            index+=1
-            curr=curr.next
-        return head
+        if list1:
+            curr.next=list1
+        if list2:
+            curr.next=list2
+        return dummy.next
         
