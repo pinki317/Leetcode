@@ -7,24 +7,20 @@ class Solution:
     def partition(self, head: ListNode | None, x: int) -> ListNode | None:
         if not head:
             return None
-        arr=[]
+        smalldummy=ListNode(0)
+        largedummy=ListNode(0)
+        small=smalldummy
+        large=largedummy
         curr=head
         while curr:
-            if curr.val <x:
-                arr.append(curr.val)
+            if curr.val<x:
+                small.next=curr
+                small=small.next
+            else:
+                large.next=curr
+                large=large.next
             curr=curr.next
-        curr=head
-        while curr:
-            if curr.val>=x:
-                arr.append(curr.val)
-            curr=curr.next
-        curr=head
-        index=0
-        while curr:
-            curr.val=arr[index]
-            index+=1
-            curr=curr.next
-        return head
-
-        
+        small.next=largedummy.next
+        large.next=None
+        return smalldummy.next
         
